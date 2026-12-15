@@ -46,7 +46,7 @@ jobs:
       attestations: write  # store the attestation
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: { path: out, merge-multiple: true }
       - name: Add the mod
         run: zip -r out/quotapet-usage.zip quotapet-usage -x 'quotapet-usage/.claude-plugin/types/*'
