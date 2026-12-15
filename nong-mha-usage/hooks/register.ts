@@ -28,7 +28,8 @@ async function save($: EngineInterface, limits: readonly SessionRateLimit[]) {
   if (rows.length === 0) return
   const body: Record<string, unknown> = { updatedAt: new Date().toISOString() }
   for (const l of rows) body[l.kind] = { percent: l.percentUsed, resetsAt: l.resetsAt }
-  await put($, 'limits.json', body)
+  // A file that can't be written now (locked, say) is written again at the next measure.
+  await put($, 'limits.json', body).catch(() => {})
 }
 
 // A random name, so the file says nothing about which session it is.

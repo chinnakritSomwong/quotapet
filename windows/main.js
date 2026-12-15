@@ -365,6 +365,13 @@ function startApp() {
   screen.on('display-metrics-changed', replace); screen.on('display-added', replace); screen.on('display-removed', replace)
 }
 
+// Every window shows only the app's own files: no page may navigate away or open another window.
+app.on('web-contents-created', (_e, wc) => {
+  wc.on('will-navigate', e => e.preventDefault())
+  wc.on('will-redirect', e => e.preventDefault())
+  wc.setWindowOpenHandler(() => ({ action: 'deny' }))
+})
+
 const checkAt = process.argv.indexOf('--check')
 if (checkAt > 0) {
   app.disableHardwareAcceleration() // capturePage needs software drawing in some sessions
