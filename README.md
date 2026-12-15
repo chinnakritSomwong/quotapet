@@ -1,5 +1,7 @@
 # น้องโควตา (QuotaPet)
 
+<img src="assets/icon.png" width="96" alt="">
+
 **Your Claude plan usage, as a pet.** A small pet (a dog, cat, rabbit, hamster or bird: you choose) lives in your menu bar or system tray and on your desktop. It gets tired as your 5-hour limit runs down, its pile of work grows with the weekly limit, and it types along while Claude works, raises a paw when Claude is waiting for you, and jumps when Claude is done.
 
 macOS 13+ (Apple Silicon) and Windows 10/11. The interface is in Thai. [อ่านภาษาไทย](README.th.md)
@@ -104,6 +106,7 @@ claude plugin test quotapet-usage              # the mod
 | `mac/` | The menu bar app (Swift, AppKit, WebKit) |
 | `windows/` | The tray app (Electron); `core.js` is the logic, `main.js` the windows |
 | `quotapet-usage/` | The Claude Code mod |
+| `assets/` | The app icon, drawn by `windows/make-icon.js` (`npm run icon`) from the tray face |
 
 ## License
 

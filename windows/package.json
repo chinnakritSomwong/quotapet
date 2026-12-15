@@ -13,7 +13,8 @@
     "precheck": "npm run sync",
     "check": "electron . --check out",
     "prepackage": "npm run sync",
-    "package": "electron-packager . QuotaPet --platform=win32 --arch=x64 --out=../dist --overwrite --ignore=^/test --ignore=^/out --app-version=1.0.0 --win32metadata.ProductName=QuotaPet --win32metadata.FileDescription=น้องโควตา --win32metadata.InternalName=QuotaPet"
+    "package": "electron-packager . QuotaPet --platform=win32 --arch=x64 --out=../dist --overwrite --ignore=^/test --ignore=^/out --ignore=^/make-icon.js --icon=../assets/icon.ico --app-version=1.0.0 --win32metadata.ProductName=QuotaPet --win32metadata.FileDescription=น้องโควตา --win32metadata.InternalName=QuotaPet",
+    "icon": "electron make-icon.js"
   },
   "devDependencies": {
     "@electron/packager": "^20.3.1",
