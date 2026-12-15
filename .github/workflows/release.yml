@@ -22,7 +22,7 @@ jobs:
       - name: Zip
         shell: pwsh
         run: Compress-Archive -Path ../dist/QuotaPet-win32-x64 -DestinationPath ../QuotaPet-win32-x64.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: windows, path: QuotaPet-win32-x64.zip, if-no-files-found: error }
 
   mac:
@@ -34,7 +34,7 @@ jobs:
       - run: QuotaPet.app/Contents/MacOS/QuotaPet --check-features && test -s QuotaPet.app/Contents/Resources/AppIcon.icns
       - name: Zip
         run: ditto -c -k --keepParent QuotaPet.app ../QuotaPet-macos-arm64.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: mac, path: QuotaPet-macos-arm64.zip, if-no-files-found: error }
 
   publish:
