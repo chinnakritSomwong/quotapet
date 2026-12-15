@@ -1,0 +1,19 @@
+# Builds: ship them as GitHub Release assets, not in git
+dist/
+mac/NongMha.app/
+*.zip
+
+# Windows app
+windows/node_modules/
+windows/out/
+windows/dog.html
+
+# Mod types the engine writes for the editor
+nong-mha-usage/.claude-plugin/types/
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

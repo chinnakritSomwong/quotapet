@@ -1,0 +1,23 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  windows-logic:
+    # The Windows app's logic tests (the Mac app's --check preconditions, ported).
+    runs-on: windows-latest
+    defaults: { run: { working-directory: windows } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: windows/package-lock.json }
+      - run: npm ci --ignore-scripts
+      - run: npm test
+
+  mac-build:
+    # Builds the Mac app and runs its non-GUI checks.
+    runs-on: macos-latest
+    defaults: { run: { working-directory: mac } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash build.sh
+      - run: NongMha.app/Contents/MacOS/NongMha --check-features
