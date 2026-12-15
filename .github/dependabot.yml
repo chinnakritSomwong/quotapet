@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # Electron carries Chromium, which gets security fixes every few weeks.
+  - package-ecosystem: npm
+    directory: /windows
+    schedule: { interval: weekly }
+    groups:
+      electron: { patterns: ['electron', '@electron/*'] }
+  # The actions the workflows use, release.yml's attestation included.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }

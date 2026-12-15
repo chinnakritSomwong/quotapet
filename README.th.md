@@ -43,19 +43,34 @@
 
 ### macOS
 
-ดาวน์โหลด `NongMha.app` จาก [Releases](../../releases) ลากไปไว้ใน Applications หรือ build เอง (ด้านล่าง)
+ดาวน์โหลด `NongMha-macos-arm64.zip` จาก [Releases](../../releases) แตกไฟล์ แล้วลาก `NongMha.app` ไปไว้ใน Applications หรือ build เอง
 แอปเซ็นแบบ ad-hoc ไม่ได้ผ่านการรับรองจาก Apple ถ้า macOS บล็อกครั้งแรก ให้อนุญาตที่ System Settings > Privacy & Security
 
 ### mod ของ Claude Code (ไม่บังคับ)
 
 แอปเช็กโควตาเองได้ผ่าน Claude CLI ที่ล็อกอินแล้ว จึงใช้ได้แม้ไม่ติดตั้ง mod ถ้าติดตั้ง จะได้ตัวเลขสดกว่า และเห็นสถานะของ Claude
 
-คัดลอกโฟลเดอร์ `nong-mha-usage` ไปไว้ที่
+คัดลอกโฟลเดอร์ `nong-mha-usage` (จาก repo นี้ หรือ `nong-mha-usage.zip` ใน Releases) ไปไว้ที่
 
 - macOS: `~/.claude/skills/nong-mha-usage`
 - Windows: `%USERPROFILE%\.claude\skills\nong-mha-usage`
 
 ต้องใช้ Claude Code ที่รู้จักอีเวนต์ `session.state` (2.1.345 ใช้ได้ ส่วน 2.1.326 ยังไม่รู้จัก) ถ้า `claude plugin validate` ไม่ผ่าน ให้รัน `claude update`
+
+### ตรวจไฟล์ที่ดาวน์โหลด
+
+ดาวน์โหลดจาก [Releases](../../releases) ของ repo นี้เท่านั้น ทุกไฟล์ build โดย GitHub Actions จาก commit ที่ติด tag ไม่ได้ build บนเครื่องใคร และมี checksum (SHA-256) กับ attestation ที่ผูกไฟล์ไว้กับ commit นั้น
+
+```sh
+# attestation (ต้องมี GitHub CLI): บอกว่าไฟล์นี้ build จาก repo, workflow และ commit ไหน
+gh attestation verify NongMha-win32-x64.zip --repo <owner>/nongmha
+
+# checksum: เทียบกับบรรทัดของไฟล์นั้นใน SHA256SUMS.txt
+shasum -a 256 NongMha-macos-arm64.zip                    # macOS
+Get-FileHash NongMha-win32-x64.zip -Algorithm SHA256     # Windows PowerShell
+```
+
+เจอปัญหาด้านความปลอดภัย ดู [SECURITY.md](SECURITY.md)
 
 ## ข้อมูลที่ mod เขียน
 

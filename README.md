@@ -33,18 +33,33 @@ The build is not code-signed, so SmartScreen may warn the first time: choose *Mo
 
 ### macOS
 
-Download `NongMha.app` from [Releases](../../releases) and drag it to Applications, or build it (below). The app is signed ad hoc, not notarized: if macOS blocks it the first time, allow it in System Settings > Privacy & Security.
+Download `NongMha-macos-arm64.zip` from [Releases](../../releases), unzip it and drag `NongMha.app` to Applications, or build it (below). The app is signed ad hoc, not notarized: if macOS blocks it the first time, allow it in System Settings > Privacy & Security.
 
 ### The Claude Code mod (optional)
 
 The apps check your usage themselves through a signed-in Claude CLI, so they work without the mod. The mod adds live updates and Claude's busy/waiting/done state.
 
-Copy the `nong-mha-usage` folder to:
+Copy the `nong-mha-usage` folder (in this repository, or `nong-mha-usage.zip` from Releases) to:
 
 - macOS: `~/.claude/skills/nong-mha-usage`
 - Windows: `%USERPROFILE%\.claude\skills\nong-mha-usage`
 
 It needs a Claude Code version with the `session.state` event (2.1.345 has it; 2.1.326 does not). Run `claude update` if `claude plugin validate` rejects it.
+
+### Check your download
+
+Download only from this repository's [Releases](../../releases). Every file there is built by GitHub Actions from the tagged commit, never on someone's own computer, and comes with a SHA-256 checksum and a build attestation that ties it to that commit.
+
+```sh
+# The attestation (needs the GitHub CLI): says which repository, workflow and commit built the file
+gh attestation verify NongMha-win32-x64.zip --repo <owner>/nongmha
+
+# The checksum: compare with the line for the file in SHA256SUMS.txt
+shasum -a 256 NongMha-macos-arm64.zip                    # macOS
+Get-FileHash NongMha-win32-x64.zip -Algorithm SHA256     # Windows PowerShell
+```
+
+Security problems: see [SECURITY.md](SECURITY.md).
 
 ## What leaves your machine
 
@@ -68,6 +83,8 @@ cd windows && npm install
 npm start                       # run it
 npm run package                 # builds dist/NongMha-win32-x64
 ```
+
+To publish a release, push a tag: `git tag v1.0.0 && git push origin v1.0.0`. The `release` workflow builds both apps, checks them, and publishes them with checksums and attestations.
 
 ## Test
 

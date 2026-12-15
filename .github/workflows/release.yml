@@ -1,0 +1,60 @@
+name: release
+# Push a tag such as v1.0.0 to build both apps here, from that commit, and publish them
+# with SHA-256 checksums and build provenance (GitHub artifact attestations).
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults: { run: { working-directory: windows } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: windows/package-lock.json }
+      - run: npm ci
+      - run: npm test
+      - run: npm run package
+      - name: Zip
+        shell: pwsh
+        run: Compress-Archive -Path ../dist/NongMha-win32-x64 -DestinationPath ../NongMha-win32-x64.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: NongMha-win32-x64.zip, if-no-files-found: error }
+
+  mac:
+    runs-on: macos-latest
+    defaults: { run: { working-directory: mac } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash build.sh
+      - run: NongMha.app/Contents/MacOS/NongMha --check-features
+      - name: Zip
+        run: ditto -c -k --keepParent NongMha.app ../NongMha-macos-arm64.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: mac, path: NongMha-macos-arm64.zip, if-no-files-found: error }
+
+  publish:
+    needs: [windows, mac]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write      # create the release
+      id-token: write      # sign the attestation
+      attestations: write  # store the attestation
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - name: Add the mod
+        run: zip -r out/nong-mha-usage.zip nong-mha-usage -x 'nong-mha-usage/.claude-plugin/types/*'
+      - name: Checksums
+        working-directory: out
+        run: sha256sum *.zip > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - uses: actions/attest-build-provenance@v2
+        with: { subject-path: 'out/*.zip' }
+      - name: Publish
+        env: { GH_TOKEN: '${{ github.token }}', TAG: '${{ github.ref_name }}' }
+        run: gh release create "$TAG" out/*.zip out/SHA256SUMS.txt --title "$TAG" --generate-notes --verify-tag
