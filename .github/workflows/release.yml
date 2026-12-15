@@ -53,7 +53,7 @@ jobs:
       - name: Checksums
         working-directory: out
         run: sha256sum *.zip > SHA256SUMS.txt && cat SHA256SUMS.txt
-      - uses: actions/attest-build-provenance@v2
+      - uses: actions/attest-build-provenance@v4
         with: { subject-path: 'out/*.zip' }
       - name: Publish
         env: { GH_TOKEN: '${{ github.token }}', TAG: '${{ github.ref_name }}' }
