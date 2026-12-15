@@ -24,4 +24,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash build.sh
-      - run: NongMha.app/Contents/MacOS/NongMha --check-features
+      - run: QuotaPet.app/Contents/MacOS/QuotaPet --check-features

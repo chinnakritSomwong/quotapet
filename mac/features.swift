@@ -217,7 +217,7 @@ func checkFeatures() {
     var slow = Forecast(); slow.add(20, at: t, resetsAt: reset); slow.add(24, at: t.addingTimeInterval(2400), resetsAt: reset)
     precondition(slow.minutesLeft(now: t.addingTimeInterval(2400)) == nil) // resets before it runs out
 
-    let store = UserDefaults(suiteName: "local.nongmha.check.care")!; store.removePersistentDomain(forName: "local.nongmha.check.care")
+    let store = UserDefaults(suiteName: "local.quotapet.check.care")!; store.removePersistentDomain(forName: "local.quotapet.check.care")
     let c = Settings(store); precondition(c.wear == "none" && c["sky"] && !c["sound"])
     for b in ["thin", "mid", "fat"] { precondition(c.build(b, now: t) == b && c.build(b, now: t.addingTimeInterval(9e6)) == b) } // a pick never wears off
     for _ in 0..<4 { c.cared("fed", picked: "mid", now: t) }

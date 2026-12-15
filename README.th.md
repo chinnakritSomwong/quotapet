@@ -1,11 +1,11 @@
-# น้องหมา (NongMha)
+# น้องโควตา (QuotaPet)
 
-**โควตา Claude ในรูปสัตว์เลี้ยง** น้องหมา (หรือแมว กระต่าย แฮมสเตอร์ นก) อยู่บนแถบเมนูหรือถาดระบบ และเดินเล่นบนจอได้
+**โควตา Claude ในรูปสัตว์เลี้ยง** น้องหมา น้องแมว น้องกระต่าย น้องแฮมสเตอร์ หรือน้องนก อยู่บนแถบเมนูหรือถาดระบบ และเดินเล่นบนจอได้
 ยิ่งใช้โควตา 5 ชั่วโมงไปมาก น้องยิ่งเหนื่อย กองงานโตตามโควตารายสัปดาห์ พิมพ์งานตอน Claude ทำงาน ยกมือตอนรอคำตอบ และกระโดดตอนเสร็จ
 
 ใช้ได้บน macOS 13 ขึ้นไป (Apple Silicon) และ Windows 10/11 [English](README.md)
 
-> น้องหมาเป็นโปรเจกต์ของชุมชน ไม่ได้ทำโดย ไม่ได้รับรองโดย และไม่เกี่ยวข้องกับ Anthropic
+> น้องโควตาเป็นโปรเจกต์ของชุมชน ไม่ได้ทำโดย ไม่ได้รับรองโดย และไม่เกี่ยวข้องกับ Anthropic
 
 | หน้าต่างน้อง | เลือกน้อง | บนจอ |
 | --- | --- | --- |
@@ -18,7 +18,7 @@
 - ในหน้าต่างแอป: คลิกไอคอนน้อง แล้วกด "แต่งน้อง"
 - บนจอ: คลิกขวาที่น้อง (ปรับขนาดบนจอได้ด้วย)
 
-ข้อมูลสายพันธุ์อยู่ในตาราง `PETS` ใน `shared/dog.html` เพิ่มสายพันธุ์ใหม่ได้โดยเพิ่มหนึ่งแถว แล้ว build ใหม่
+ข้อมูลสายพันธุ์อยู่ในตาราง `PETS` ใน `shared/pet.html` เพิ่มสายพันธุ์ใหม่ได้โดยเพิ่มหนึ่งแถว แล้ว build ใหม่
 
 ## ลูกเล่น
 
@@ -33,27 +33,27 @@
 
 ### Windows
 
-1. ดาวน์โหลด `NongMha-win32-x64.zip` จาก [Releases](../../releases) แตกไฟล์ไว้ที่ไหนก็ได้ แล้วเปิด `NongMha.exe`
+1. ดาวน์โหลด `QuotaPet-win32-x64.zip` จาก [Releases](../../releases) แตกไฟล์ไว้ที่ไหนก็ได้ แล้วเปิด `QuotaPet.exe`
 2. น้องอยู่ในถาดระบบ (มุมขวาล่าง อาจซ่อนอยู่ใต้ลูกศร ^) คลิกซ้ายเปิดหน้าต่าง คลิกขวาเปิดเมนู ชี้ค้างไว้เพื่อดูเปอร์เซ็นต์ (Windows แสดงตัวหนังสือข้างไอคอนไม่ได้)
 3. ติ๊ก "โชว์น้องบนจอ" ให้น้องออกมาบนจอ ลากเพื่อย้าย คลิกตรงที่ว่างจะทะลุไปถึงหน้าต่างข้างหลัง
 
 ไม่ได้เซ็นโค้ด Windows SmartScreen อาจเตือนครั้งแรก กด "More info" > "Run anyway"
-แอปไม่ได้เปิดเองตอนเปิดเครื่อง ถ้าอยากให้เปิดเอง วาง shortcut ของ `NongMha.exe` ไว้ใน `shell:startup`
-เปิด "แจ้งเตือน" ครั้งแรก แอปจะสร้าง shortcut `NongMha` ใน Start Menu เพราะ Windows ต้องมี shortcut นี้ถึงจะแสดงการแจ้งเตือน (ถ้าย้ายโฟลเดอร์แอป ให้ปิดแล้วเปิดสวิตช์ใหม่)
+แอปไม่ได้เปิดเองตอนเปิดเครื่อง ถ้าอยากให้เปิดเอง วาง shortcut ของ `QuotaPet.exe` ไว้ใน `shell:startup`
+เปิด "แจ้งเตือน" ครั้งแรก แอปจะสร้าง shortcut `น้องโควตา` ใน Start Menu เพราะ Windows ต้องมี shortcut นี้ถึงจะแสดงการแจ้งเตือน (ถ้าย้ายโฟลเดอร์แอป ให้ปิดแล้วเปิดสวิตช์ใหม่)
 
 ### macOS
 
-ดาวน์โหลด `NongMha-macos-arm64.zip` จาก [Releases](../../releases) แตกไฟล์ แล้วลาก `NongMha.app` ไปไว้ใน Applications หรือ build เอง
+ดาวน์โหลด `QuotaPet-macos-arm64.zip` จาก [Releases](../../releases) แตกไฟล์ แล้วลาก `QuotaPet.app` ไปไว้ใน Applications หรือ build เอง
 แอปเซ็นแบบ ad-hoc ไม่ได้ผ่านการรับรองจาก Apple ถ้า macOS บล็อกครั้งแรก ให้อนุญาตที่ System Settings > Privacy & Security
 
 ### mod ของ Claude Code (ไม่บังคับ)
 
 แอปเช็กโควตาเองได้ผ่าน Claude CLI ที่ล็อกอินแล้ว จึงใช้ได้แม้ไม่ติดตั้ง mod ถ้าติดตั้ง จะได้ตัวเลขสดกว่า และเห็นสถานะของ Claude
 
-คัดลอกโฟลเดอร์ `nong-mha-usage` (จาก repo นี้ หรือ `nong-mha-usage.zip` ใน Releases) ไปไว้ที่
+คัดลอกโฟลเดอร์ `quotapet-usage` (จาก repo นี้ หรือ `quotapet-usage.zip` ใน Releases) ไปไว้ที่
 
-- macOS: `~/.claude/skills/nong-mha-usage`
-- Windows: `%USERPROFILE%\.claude\skills\nong-mha-usage`
+- macOS: `~/.claude/skills/quotapet-usage`
+- Windows: `%USERPROFILE%\.claude\skills\quotapet-usage`
 
 ต้องใช้ Claude Code ที่รู้จักอีเวนต์ `session.state` (2.1.345 ใช้ได้ ส่วน 2.1.326 ยังไม่รู้จัก) ถ้า `claude plugin validate` ไม่ผ่าน ให้รัน `claude update`
 
@@ -63,11 +63,11 @@
 
 ```sh
 # attestation (ต้องมี GitHub CLI): บอกว่าไฟล์นี้ build จาก repo, workflow และ commit ไหน
-gh attestation verify NongMha-win32-x64.zip --repo chinnakritSomwong/nongmha
+gh attestation verify QuotaPet-win32-x64.zip --repo chinnakritSomwong/quotapet
 
 # checksum: เทียบกับบรรทัดของไฟล์นั้นใน SHA256SUMS.txt
-shasum -a 256 NongMha-macos-arm64.zip                    # macOS
-Get-FileHash NongMha-win32-x64.zip -Algorithm SHA256     # Windows PowerShell
+shasum -a 256 QuotaPet-macos-arm64.zip                    # macOS
+Get-FileHash QuotaPet-win32-x64.zip -Algorithm SHA256     # Windows PowerShell
 ```
 
 เจอปัญหาด้านความปลอดภัย ดู [SECURITY.md](SECURITY.md)
@@ -79,7 +79,7 @@ Get-FileHash NongMha-win32-x64.zip -Algorithm SHA256     # Windows PowerShell
 - `limits.json` เปอร์เซ็นต์โควตากับเวลารีเซ็ต
 - `sessions/` สถานะกำลังทำงาน รอ หรือว่าง พร้อมเวลา (ชื่อไฟล์สุ่ม)
 
-ที่ `~/Library/Application Support/NongMha` บน macOS และ `%USERPROFILE%\.nongmha` บน Windows
+ที่ `~/Library/Application Support/QuotaPet` บน macOS และ `%USERPROFILE%\.quotapet` บน Windows
 (บน Windows ไม่ใช้ AppData เพราะแอปแบบแพ็กเกจ เช่นแอป Claude บนเดสก์ท็อป อาจถูกย้ายไฟล์ที่เขียนใน AppData ไปไว้ที่ส่วนตัว)
 
 แอปเช็กโควตาด้วย `claude -p /usage` ผ่านการล็อกอินที่มีอยู่ ไม่ได้ส่งข้อความหา Claude ปุ่ม "ล็อกอินใหม่" เปิดหน้าต่างที่รัน `claude auth login` แอปไม่เห็นรหัสผ่านหรือโทเคน

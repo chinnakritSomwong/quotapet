@@ -1,15 +1,15 @@
 # Builds: ship them as GitHub Release assets, not in git
 dist/
-mac/NongMha.app/
+mac/QuotaPet.app/
 *.zip
 
 # Windows app
 windows/node_modules/
 windows/out/
-windows/dog.html
+windows/pet.html
 
 # Mod types the engine writes for the editor
-nong-mha-usage/.claude-plugin/types/
+quotapet-usage/.claude-plugin/types/
 
 # Editors and OS
 .DS_Store

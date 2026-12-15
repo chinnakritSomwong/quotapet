@@ -35,18 +35,23 @@ function findCLI(env = process.env) {
   return bundledCLI(env)
 }
 
-/** A console script that runs `claude auth login` and leaves a marker when it worked. */
-function loginScript(cli, marker) {
+/**
+ * A console script that runs `claude auth login` and leaves a marker when it worked.
+ * `kind` is the chosen pet's type (หมา, แมว…), so the text says น้องแมว to someone with a cat.
+ */
+function loginScript(cli, marker, kind = '') {
   const q = s => '"' + s.replace(/%/g, '%%') + '"'
+  // Letters only: the name goes into echo lines, where & | < > ^ % would be commands.
+  const pet = 'น้อง' + String(kind).replace(/[^\p{L}\p{M}\p{N}]/gu, '')
   return [
-    '@echo off', 'chcp 65001 >nul', 'cls', 'title NongMha',
-    'echo ล็อกอิน Claude ให้น้องหมา: ทำตามหน้าเว็บที่เปิดขึ้นมา',
+    '@echo off', 'chcp 65001 >nul', 'cls', 'title QuotaPet',
+    `echo ล็อกอิน Claude ให้${pet}: ทำตามหน้าเว็บที่เปิดขึ้นมา`,
     `${q(cli)} auth login`,
     'if errorlevel 1 goto failed',
     `type nul > ${q(marker)}`,
     'echo เรียบร้อย ปิดหน้าต่างนี้ได้เลย',
     'goto end', ':failed',
-    'echo ล็อกอินไม่สำเร็จ กดปุ่มในหน้าต่างน้องหมาเพื่อลองใหม่',
+    `echo ล็อกอินไม่สำเร็จ กดปุ่มในหน้าต่าง${pet}เพื่อลองใหม่`,
     ':end', 'pause', '',
   ].join('\r\n')
 }
@@ -60,12 +65,12 @@ class Poller {
   get status() { return this.store.get('lastCheckStatus') || 'ok' }
 
   /** Opens `claude auth login` in a console window. The person signs in there and in the browser. */
-  openLogin() {
+  openLogin(kind) {
     const cli = findCLI(); if (!cli) return false
     const script = path.join(this.dir, 'login.cmd')
     try {
       fs.rmSync(this.loginDone, { force: true })
-      fs.writeFileSync(script, loginScript(cli, this.loginDone), 'utf8')
+      fs.writeFileSync(script, loginScript(cli, this.loginDone, kind), 'utf8')
     } catch { return false }
     this.open(script)
     return true
@@ -90,7 +95,7 @@ class Poller {
 
   async check() {
     const cli = findCLI(); if (!cli) return 'other'
-    const log = path.join(os.tmpdir(), `nongmha-${crypto.randomUUID()}.log`)
+    const log = path.join(os.tmpdir(), `quotapet-${crypto.randomUUID()}.log`)
     try {
       const text = await this.run(cli, log)
       let logText = ''; try { logText = fs.readFileSync(log, 'utf8') } catch {}

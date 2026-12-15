@@ -1,5 +1,5 @@
 'use strict'
-// น้องหมา for Windows: the tray app (main.swift), the desktop pet (overlay.swift) and the checks.
+// น้องโควตา (QuotaPet) for Windows: the tray app (main.swift), the desktop pet (overlay.swift) and the checks.
 const { app, BrowserWindow, Tray, Menu, nativeImage, ipcMain, screen, Notification, shell, nativeTheme, systemPreferences } = require('electron')
 const fs = require('fs')
 const os = require('os')
@@ -9,14 +9,14 @@ const { Poller } = require('./poller')
 
 // Shared with the Claude Code mod. Kept out of AppData on purpose: a packaged app (such as the
 // Claude desktop app running Claude Code) may have its AppData writes redirected where we can't see them.
-const DATA = path.join(os.homedir(), '.nongmha')
+const DATA = path.join(os.homedir(), '.quotapet')
 const LIMITS = path.join(DATA, 'limits.json')
 const SESSIONS = path.join(DATA, 'sessions')
-const PAGE = path.join(__dirname, 'dog.html')
+const PAGE = path.join(__dirname, 'pet.html')
 const PRELOAD = path.join(__dirname, 'preload.js')
 
-app.setPath('userData', path.join(process.env.LOCALAPPDATA || DATA, 'NongMha'))
-app.setAppUserModelId('local.nongmha.usage') // the same id notifyShortcut() writes
+app.setPath('userData', path.join(process.env.LOCALAPPDATA || DATA, 'QuotaPet'))
+app.setAppUserModelId('local.quotapet.usage') // the same id notifyShortcut() writes
 
 // -apple-system and Thonburi are Mac fonts; Leelawadee UI is Windows' Thai UI font.
 const FONTS = `body,button,input{font-family:"Segoe UI","Leelawadee UI",Tahoma,sans-serif!important}
@@ -92,12 +92,12 @@ function tell(kind, text) {
   if (pets.care.get('notify') && Notification.isSupported()) new Notification({ title: petName(), body: text, silent: true }).show()
 }
 
-const AUMID = 'local.nongmha.usage'
+const AUMID = 'local.quotapet.usage'
 /** Windows shows an unpackaged app's toasts only once a Start Menu shortcut carries its AppUserModelID. */
 function notifyShortcut() {
   if (!app.isPackaged || !process.env.APPDATA) return
-  const lnk = path.join(process.env.APPDATA, 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'NongMha.lnk')
-  try { shell.writeShortcutLink(lnk, fs.existsSync(lnk) ? 'update' : 'create', { target: process.execPath, appUserModelId: AUMID, description: 'น้องหมา' }) } catch {}
+  const lnk = path.join(process.env.APPDATA, 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'น้องโควตา.lnk')
+  try { shell.writeShortcutLink(lnk, fs.existsSync(lnk) ? 'update' : 'create', { target: process.execPath, appUserModelId: AUMID, description: 'น้องโควตา' }) } catch {}
 }
 
 const wavs = {}
@@ -329,7 +329,7 @@ function onMessage(body) {
   switch (body) {
     case 'voice': if (pets.care.get('sound')) voice(); break
     case 'quit': app.quit(); break
-    case 'login': hidePop(); poller.openLogin(); break
+    case 'login': hidePop(); poller.openLogin(pets.kindName); break
     case 'overlay': overlay.set(!overlay.isOn); refresh(); break
   }
 }

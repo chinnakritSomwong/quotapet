@@ -1,5 +1,5 @@
 'use strict'
-// Stands in for WKWebView's bridge, so dog.html runs unchanged: the page posts with
+// Stands in for WKWebView's bridge, so pet.html runs unchanged: the page posts with
 // webkit.messageHandlers.app.postMessage, and the desktop copy reads window.OVERLAY.
 const { contextBridge, ipcRenderer } = require('electron')
 

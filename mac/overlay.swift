@@ -65,7 +65,7 @@ final class Overlay: NSObject, WKNavigationDelegate {
         p.contentView = w
         panel = p; web = w
         place()
-        let page = Bundle.main.url(forResource: "dog", withExtension: "html")!
+        let page = Bundle.main.url(forResource: "pet", withExtension: "html")!
         w.loadFileURL(page, allowingReadAccessTo: page)
         p.orderFrontRegardless()
         if let m = NSEvent.addGlobalMonitorForEvents(matching: .mouseMoved, handler: { [weak self] _ in self?.mouseMoved() }) { monitors.append(m) }

@@ -265,6 +265,8 @@ class Pets {
   find(id) { for (const k of this.kinds) for (const b of k.breeds) if (b.id === id) return b; return null }
   get savedID() { return this.store.get('pet') ?? Pets.first.id }
   get current() { return this.find(this.store.get('pet')) ?? Pets.first }
+  /** The chosen pet's type as the page names it: หมา, แมว, กระต่าย… */
+  get kindName() { const id = this.current.id; return this.kinds.find(k => k.breeds.some(b => b.id === id))?.name ?? 'หมา' }
   get build() { return this.store.get('build') ?? 'mid' }
   chooseBuild(key) { if (BUILDS.some(b => b[0] === key)) { this.store.set('build', key); this.care.picked() } }
   /** Only a breed on the list can be chosen. */

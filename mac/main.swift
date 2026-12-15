@@ -55,6 +55,8 @@ final class Pets {
     private func find(_ id: String?) -> Breed? { kinds.lazy.flatMap(\.breeds).first { $0.id == id } }
     var savedID: String { store.string(forKey: "pet") ?? Self.first.id }
     var current: Breed { find(store.string(forKey: "pet")) ?? Self.first }
+    /// The chosen pet's type as the page names it: หมา, แมว, กระต่าย…
+    var kindName: String { let id = current.id; return kinds.first { $0.breeds.contains { $0.id == id } }?.name ?? "หมา" }
     static let builds: [(key: String, name: String)] = [("thin", "ผอม"), ("mid", "พอดี"), ("fat", "อ้วน")]
     var build: String { store.string(forKey: "build") ?? "mid" }
     func chooseBuild(_ key: String) { if Self.builds.contains(where: { $0.key == key }) { store.set(key, forKey: "build"); care.picked() } }
@@ -130,7 +132,7 @@ func petIcon(_ u: Int, _ pet: Breed, blink: Bool = false) -> NSImage {
 }
 
 final class App: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKNavigationDelegate, NSPopoverDelegate {
-    let file = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/NongMha/limits.json")
+    let file = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/QuotaPet/limits.json")
     let overlay = Overlay()
     var pets: Pets { overlay.pets }
     lazy var poller = Poller(file: file)
@@ -145,7 +147,7 @@ final class App: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKNavi
         config.userContentController.add(self, name: "app")
         web = WKWebView(frame: NSRect(x: 0, y: 0, width: 320, height: 575), configuration: config)
         web.navigationDelegate = self
-        let page = Bundle.main.url(forResource: "dog", withExtension: "html")!
+        let page = Bundle.main.url(forResource: "pet", withExtension: "html")!
         web.loadFileURL(page, allowingReadAccessTo: page)
         let vc = NSViewController(); vc.view = web
         popover.contentViewController = vc
@@ -260,7 +262,7 @@ final class App: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKNavi
         switch body {
         case "voice": if pets.care["sound"] { voice() }
         case "quit": NSApp.terminate(nil)
-        case "login": popover.performClose(nil); poller.openLogin()
+        case "login": popover.performClose(nil); poller.openLogin(kind: pets.kindName)
         case "overlay": overlay.set(!overlay.isOn); refresh()
         default: break
         }
@@ -278,11 +280,11 @@ final class Shot: NSObject, WKNavigationDelegate {
         win = NSWindow(contentRect: web.frame, styleMask: .borderless, backing: .buffered, defer: false)
         win.contentView = web; web.navigationDelegate = self
         win.orderFrontRegardless()
-        let p = Bundle.main.url(forResource: "dog", withExtension: "html")!; web.loadFileURL(p, allowingReadAccessTo: p)
+        let p = Bundle.main.url(forResource: "pet", withExtension: "html")!; web.loadFileURL(p, allowingReadAccessTo: p)
     }
     func webView(_ w: WKWebView, didFinish n: WKNavigation!) {
         web.evaluateJavaScript("petList()") { r, _ in
-            let store = UserDefaults(suiteName: "local.nongmha.check")!; store.removePersistentDomain(forName: "local.nongmha.check")
+            let store = UserDefaults(suiteName: "local.quotapet.check")!; store.removePersistentDomain(forName: "local.quotapet.check")
             let pets = Pets(store: store); pets.load(r as! String)
             precondition(pets.current.id == "dog/black")
             pets.choose("cat/siam"); precondition(pets.current.id == "cat/siam")
@@ -350,7 +352,9 @@ if let i = CommandLine.arguments.firstIndex(of: "--check") {
     let limited = "[DEBUG] fetchUtilization: 429 remembered for this bearer; not asking again for 3563s"
     precondition(classify(text: fine, log: "") == .ok && classify(text: none, log: "") == .login)
     precondition(classify(text: none, log: limited) == .limited && classify(text: nil, log: "") == .other)
-    try! Poller.loginScript(cli: dir + "/it's fake/claude", marker: dir + "/login-done").write(toFile: dir + "/login.command", atomically: true, encoding: .utf8)
+    try! Poller.loginScript(cli: dir + "/it's fake/claude", marker: dir + "/login-done", kind: "แมว$`").write(toFile: dir + "/login.command", atomically: true, encoding: .utf8)
+    let ls = Poller.loginScript(cli: "/x/claude", marker: "/x/m", kind: "แมว$`")
+    precondition(ls.contains("ให้น้องแมว:") && ls.contains("หน้าต่างน้องแมวเพื่อ") && !ls.contains("$`")) // the type names the pet and can't run shell
     print("parser checks passed")
     let sheet = NSImage(size: NSSize(width: 800, height: 260), flipped: false) { _ in
         for (row, bg) in [NSColor(white: 0.93, alpha: 1), NSColor(white: 0.13, alpha: 1)].enumerated() {

@@ -50,7 +50,7 @@ async function run(dir, { PAGE, PRELOAD, FONTS, core }) {
     const opened = await js(pop, `!!window.open('https://example.com/')`)
     await js(pop, `location.href='https://example.com/';0`).catch(() => {})
     await wait(500)
-    log('blocked:', !opened && pop.webContents.getURL().endsWith('dog.html') && BrowserWindow.getAllWindows().length === 1)
+    log('blocked:', !opened && pop.webContents.getURL().endsWith('pet.html') && BrowserWindow.getAllWindows().length === 1)
 
     // ---- tray icons ----
     const helper = new BrowserWindow({ show: false, webPreferences: { sandbox: true, contextIsolation: true } })

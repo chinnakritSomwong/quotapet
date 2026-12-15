@@ -58,25 +58,28 @@ final class Poller {
     var loginDone: URL { file.deletingLastPathComponent().appendingPathComponent("login-done") }
 
     /// Opens `claude auth login` in Terminal. The person signs in there and in the browser; this app sees neither.
-    func openLogin() {
+    func openLogin(kind: String) {
         guard let cli = Self.findCLI() else { return }
         let script = file.deletingLastPathComponent().appendingPathComponent("login.command")
         try? FileManager.default.removeItem(at: loginDone)
-        guard (try? Self.loginScript(cli: cli.path, marker: loginDone.path).write(to: script, atomically: true, encoding: .utf8)) != nil else { return }
+        guard (try? Self.loginScript(cli: cli.path, marker: loginDone.path, kind: kind).write(to: script, atomically: true, encoding: .utf8)) != nil else { return }
         try? FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: script.path)
         NSWorkspace.shared.open(script)
     }
-    static func loginScript(cli: String, marker: String) -> String {
+    /// `kind` is the chosen pet's type (หมา, แมว…), so the text says น้องแมว to someone with a cat.
+    static func loginScript(cli: String, marker: String, kind: String = "") -> String {
         func q(_ s: String) -> String { "'" + s.replacingOccurrences(of: "'", with: "'\\''") + "'" }
+        // Letters only: the name goes inside echo "...", where $ ` \ " would be shell.
+        let pet = "น้อง" + String(String.UnicodeScalarView(kind.unicodeScalars.filter { CharacterSet.letters.union(.decimalDigits).contains($0) }))
         return """
         #!/bin/bash
         clear
-        echo "ล็อกอิน Claude ให้น้องหมา: ทำตามหน้าเว็บที่เปิดขึ้นมา"
+        echo "ล็อกอิน Claude ให้\(pet): ทำตามหน้าเว็บที่เปิดขึ้นมา"
         if \(q(cli)) auth login; then
           touch \(q(marker))
           echo "เรียบร้อย ปิดหน้าต่างนี้ได้เลย"
         else
-          echo "ล็อกอินไม่สำเร็จ กดปุ่มในหน้าต่างน้องหมาเพื่อลองใหม่"
+          echo "ล็อกอินไม่สำเร็จ กดปุ่มในหน้าต่าง\(pet)เพื่อลองใหม่"
         fi
 
         """
@@ -108,7 +111,7 @@ final class Poller {
 
     private func check() -> CheckResult {
         guard let cli = Self.findCLI() else { return .other }
-        let log = FileManager.default.temporaryDirectory.appendingPathComponent("nongmha-\(UUID().uuidString).log")
+        let log = FileManager.default.temporaryDirectory.appendingPathComponent("quotapet-\(UUID().uuidString).log")
         defer { try? FileManager.default.removeItem(at: log) }
         let text = run(cli, log: log)
         let result = classify(text: text, log: (try? String(contentsOf: log, encoding: .utf8)) ?? "")

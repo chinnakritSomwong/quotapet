@@ -104,7 +104,7 @@ test('Pets', () => {
 })
 
 test('session folder', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nongmha-'))
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'quotapet-'))
   fs.writeFileSync(path.join(dir, 'a.json'), JSON.stringify({ status: 'busy', since: 1, at: 2 }))
   fs.writeFileSync(path.join(dir, 'b.json'), '{half')
   fs.writeFileSync(path.join(dir, 'old.json'), JSON.stringify({ status: 'busy', since: 1, at: 2 }))
@@ -121,4 +121,16 @@ test('voice', () => {
     assert.equal(wav.toString('ascii', 0, 4), 'RIFF'); assert.equal(wav.length, 44 + v.length * 2)
     assert.ok(peak < 1.2 && loud > 0.02, `${k} peak ${peak} rms ${loud}`)
   }
+})
+
+test('the sign-in window names the chosen type of pet', () => {
+  const { loginScript } = require('../poller')
+  const p = new c.Pets(new c.MemoryStore())
+  p.load(JSON.stringify([{ name: 'หมา', breeds: [{ id: 'dog/black' }] }, { name: 'แมว', breeds: [{ id: 'cat/siam' }] }]))
+  assert.equal(p.kindName, 'หมา')
+  p.choose('cat/siam'); assert.equal(p.kindName, 'แมว')
+  const s = loginScript('C:\\claude.exe', 'C:\\m', p.kindName)
+  assert.ok(s.includes('ให้น้องแมว:') && s.includes('หน้าต่างน้องแมวเพื่อ') && !s.includes('หมา'))
+  // A type can't smuggle commands into the script.
+  assert.ok(!loginScript('C:\\claude.exe', 'C:\\m', 'แมว & del x').includes('&'))
 })

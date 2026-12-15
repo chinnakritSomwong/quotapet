@@ -1,19 +1,19 @@
 {
-  "name": "nongmha",
-  "productName": "NongMha",
+  "name": "quotapet",
+  "productName": "QuotaPet",
   "version": "1.0.0",
-  "description": "น้องหมา: Claude quota as a desktop pet (Windows tray app)",
+  "description": "น้องโควตา (QuotaPet): your Claude plan usage as a desktop pet (Windows tray app)",
   "main": "main.js",
   "private": true,
   "scripts": {
-    "sync": "node -e \"require('fs').copyFileSync('../shared/dog.html','dog.html')\"",
+    "sync": "node -e \"require('fs').copyFileSync('../shared/pet.html','pet.html')\"",
     "prestart": "npm run sync",
     "start": "electron .",
     "test": "node --test test/core.test.js",
     "precheck": "npm run sync",
     "check": "electron . --check out",
     "prepackage": "npm run sync",
-    "package": "electron-packager . NongMha --platform=win32 --arch=x64 --out=../dist --overwrite --ignore=^/test --ignore=^/out --app-version=1.0.0 --win32metadata.ProductName=NongMha --win32metadata.FileDescription=NongMha"
+    "package": "electron-packager . QuotaPet --platform=win32 --arch=x64 --out=../dist --overwrite --ignore=^/test --ignore=^/out --app-version=1.0.0 --win32metadata.ProductName=QuotaPet --win32metadata.FileDescription=น้องโควตา --win32metadata.InternalName=QuotaPet"
   },
   "devDependencies": {
     "@electron/packager": "^20.3.1",

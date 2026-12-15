@@ -3,15 +3,15 @@ import type { Register, SessionRateLimit, SessionState, EngineInterface } from '
 // Two things leave the session, both only to files on this computer: limit percentages with their
 // reset times, and what the session is doing (busy, waiting, idle). No text of the chat does.
 
-// The folder the app reads. On Windows it is ~\.nongmha, outside AppData: a packaged app such as
+// The folder the app reads. On Windows it is ~\.quotapet, outside AppData: a packaged app such as
 // the Claude desktop app may have its AppData writes redirected where the tray app can't see them.
 async function folder($: EngineInterface): Promise<string | undefined> {
   if ((await $.env.get('OS')) === 'Windows_NT') {
     const profile = await $.env.get('USERPROFILE')
-    return profile ? `${profile}/.nongmha` : undefined
+    return profile ? `${profile}/.quotapet` : undefined
   }
   const home = await $.env.get('HOME')
-  return home ? `${home}/Library/Application Support/NongMha` : undefined
+  return home ? `${home}/Library/Application Support/QuotaPet` : undefined
 }
 
 async function put($: EngineInterface, name: string, body: unknown) {

@@ -19,7 +19,7 @@ test('each state is written, without anything else of the session', async ($, on
   await $.session.state({ status: 'busy' })
   const names = Object.keys(files)
   expect(names.length).toBe(1)
-  expect(norm(names[0]!).startsWith('/home/me/Library/Application Support/NongMha/sessions/')).toBe(true)
+  expect(norm(names[0]!).startsWith('/home/me/Library/Application Support/QuotaPet/sessions/')).toBe(true)
   expect(JSON.parse(files[names[0]!]!).status).toBe('busy')
 
   // A long turn keeps its file fresh, so the app does not take it for a crash.
@@ -38,7 +38,7 @@ test('each state is written, without anything else of the session', async ($, on
   expect(JSON.parse(files[names[0]!]!).status).toBe('idle')
 })
 
-test('on Windows the files go to ~/.nongmha, which the tray app reads', async ($, on) => {
+test('on Windows the files go to ~/.quotapet, which the tray app reads', async ($, on) => {
   const files: Record<string, string> = {}
   const vars: Record<string, string> = { OS: 'Windows_NT', USERPROFILE: 'C:\\Users\\me', HOME: '/c/Users/me' }
   on('env.get', (_, e) => ({ value: vars[e.name] }))
@@ -50,5 +50,5 @@ test('on Windows the files go to ~/.nongmha, which the tray app reads', async ($
   await $.session.state({ status: 'busy' })
   const names = Object.keys(files)
   expect(names.length).toBe(1)
-  expect(norm(names[0]!).startsWith('/Users/me/.nongmha/sessions/')).toBe(true)
+  expect(norm(names[0]!).startsWith('/Users/me/.quotapet/sessions/')).toBe(true)
 })

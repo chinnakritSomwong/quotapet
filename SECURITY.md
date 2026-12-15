@@ -15,7 +15,7 @@ Worth reporting, for example:
 ## What the apps and the mod touch
 
 - **The apps** make no network requests of their own. To read your usage they run your installed Claude CLI (`claude -p /usage`), which talks to Anthropic with your existing sign-in. They need no administrator rights and store no passwords or tokens.
-- **The mod** runs inside Claude Code. It reads the `HOME`, `OS` and `USERPROFILE` variables and writes usage percentages and busy/waiting/idle states to `~/.nongmha` (Windows) or `~/Library/Application Support/NongMha` (macOS). It never reads or writes the text of your chats. The whole mod is `nong-mha-usage/hooks/register.ts`.
+- **The mod** runs inside Claude Code. It reads the `HOME`, `OS` and `USERPROFILE` variables and writes usage percentages and busy/waiting/idle states to `~/.quotapet` (Windows) or `~/Library/Application Support/QuotaPet` (macOS). It never reads or writes the text of your chats. The whole mod is `quotapet-usage/hooks/register.ts`.
 
 ## Getting a genuine copy
 
@@ -40,7 +40,7 @@ Supported: the latest release only.
 ### แอปและ mod แตะอะไรบ้าง
 
 - **แอป** ไม่ติดต่ออินเทอร์เน็ตเอง ใช้ Claude CLI ที่ติดตั้งไว้ (`claude -p /usage`) อ่านโควตาผ่านการล็อกอินที่มีอยู่ ไม่ต้องใช้สิทธิ์ admin ไม่เก็บรหัสผ่านหรือโทเคน
-- **mod** ทำงานใน Claude Code อ่านตัวแปร `HOME`, `OS`, `USERPROFILE` และเขียนเปอร์เซ็นต์โควตากับสถานะ ทำงาน/รอ/ว่าง ลงใน `~/.nongmha` (Windows) หรือ `~/Library/Application Support/NongMha` (macOS) ไม่อ่านและไม่เขียนข้อความในแชต โค้ดทั้งหมดอยู่ใน `nong-mha-usage/hooks/register.ts`
+- **mod** ทำงานใน Claude Code อ่านตัวแปร `HOME`, `OS`, `USERPROFILE` และเขียนเปอร์เซ็นต์โควตากับสถานะ ทำงาน/รอ/ว่าง ลงใน `~/.quotapet` (Windows) หรือ `~/Library/Application Support/QuotaPet` (macOS) ไม่อ่านและไม่เขียนข้อความในแชต โค้ดทั้งหมดอยู่ใน `quotapet-usage/hooks/register.ts`
 
 ### ดาวน์โหลดตัวจริง
 
