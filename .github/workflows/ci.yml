@@ -11,7 +11,7 @@ jobs:
     runs-on: windows-latest
     defaults: { run: { working-directory: windows } }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: windows/package-lock.json }
       - run: npm ci --ignore-scripts
@@ -22,6 +22,6 @@ jobs:
     runs-on: macos-latest
     defaults: { run: { working-directory: mac } }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: bash build.sh
       - run: QuotaPet.app/Contents/MacOS/QuotaPet --check-features && test -s QuotaPet.app/Contents/Resources/AppIcon.icns
