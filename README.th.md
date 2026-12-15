@@ -63,7 +63,7 @@
 
 ```sh
 # attestation (ต้องมี GitHub CLI): บอกว่าไฟล์นี้ build จาก repo, workflow และ commit ไหน
-gh attestation verify NongMha-win32-x64.zip --repo <owner>/nongmha
+gh attestation verify NongMha-win32-x64.zip --repo chinnakritSomwong/nongmha
 
 # checksum: เทียบกับบรรทัดของไฟล์นั้นใน SHA256SUMS.txt
 shasum -a 256 NongMha-macos-arm64.zip                    # macOS

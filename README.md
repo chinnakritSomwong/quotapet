@@ -52,7 +52,7 @@ Download only from this repository's [Releases](../../releases). Every file ther
 
 ```sh
 # The attestation (needs the GitHub CLI): says which repository, workflow and commit built the file
-gh attestation verify NongMha-win32-x64.zip --repo <owner>/nongmha
+gh attestation verify NongMha-win32-x64.zip --repo chinnakritSomwong/nongmha
 
 # The checksum: compare with the line for the file in SHA256SUMS.txt
 shasum -a 256 NongMha-macos-arm64.zip                    # macOS
